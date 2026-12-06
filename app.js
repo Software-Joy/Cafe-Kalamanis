@@ -1,9 +1,9 @@
 const MENU=[
 {id:1,n:"Kopi Susu Gula Aren",c:"Kopi",p:22000,i:"image/kopisusu.jpeg",d:"Espresso, susu segar, gula aren asli.",t:"Terlaris"},
-{id:2,n:"Kopi Tubruk",c:"Kopi",p:12000,i:"☕",d:"Kopi robusta tubruk, disajikan panas."},
-{id:3,n:"Es Kopi Susu",c:"Kopi",p:20000,i:"🥤",d:"Kopi arabika, susu, es batu."},
-{id:4,n:"Kopi Pandan",c:"Kopi",p:24000,i:"🍵",d:"Espresso, susu, sirup pandan wangi.",t:"Favorit"},
-{id:5,n:"Vietnam Drip",c:"Kopi",p:23000,i:"☕",d:"Kopi diseduh tetes dengan susu kental manis."},
+{id:2,n:"Kopi Tubruk",c:"Kopi",p:12000,i:"image/kopitubruk.jpeg",d:"Kopi robusta tubruk, disajikan panas."},
+{id:3,n:"Es Kopi Susu",c:"Kopi",p:20000,i:"image/es_kopi_susu.jpeg",d:"Kopi arabika, susu, es batu."},
+{id:4,n:"Kopi Pandan",c:"Kopi",p:24000,i:"image/kopi_pandan.jpeg",d:"Espresso, susu, sirup pandan wangi.",t:"Favorit"},
+{id:5,n:"Vietnam Drip",c:"Kopi",p:23000,i:"image/Kopitiam-Vietnam-Drip.jpg",d:"Kopi diseduh tetes dengan susu kental manis."},
 {id:6,n:"Mie Goreng Spesial",c:"Mie",p:27000,i:"🍝",d:"Mie goreng, telur, sayur, ayam suwir.",t:"Terlaris"},
 {id:7,n:"Mie Ayam Bakso",c:"Mie",p:26000,i:"🍜",d:"Mie kenyal, ayam kecap, bakso sapi."},
 {id:8,n:"Mie Kuah Pedas",c:"Mie",p:25000,i:"🌶️",d:"Kuah kaldu pedas, telur, sawi, cabai rawit."},
@@ -15,6 +15,7 @@ const MENU=[
 const ONGKIR=10000,GRATIS=100000;
 const rp=n=>"Rp"+n.toLocaleString("id-ID");
 const $=id=>document.getElementById(id);
+const isImg=v=>/\.(jpe?g|png|webp|svg)$/i.test(v);
 let cart={},cat="Semua",query="";
 try{cart=JSON.parse(localStorage.getItem("ck-cart")||"{}")||{}}catch(e){cart={}}
 const save=()=>{try{localStorage.setItem("ck-cart",JSON.stringify(cart))}catch(e){}};
@@ -26,7 +27,7 @@ function renderTabs(){
 }
 function renderMenu(){
  const list=MENU.filter(m=>(cat==="Semua"||m.c===cat)&&m.n.toLowerCase().includes(query));
- $("menu").innerHTML=list.length?list.map(m=>`<article class="item"><div class="ico">${/\.(jpe?g|png|webp|svg)$/i.test(m.i) ? `<img src="${m.i}" alt="${m.n}">` : m.i}</div>
+ $("menu").innerHTML=list.length?list.map(m=>`<article class="item"><div class="ico">${isImg(m.i) ? `<img src="${m.i}" alt="${m.n}">` : m.i}</div>
  ${m.t?`<span class="tag">${m.t}</span>`:""}<h3>${m.n}</h3><p>${m.d}</p>
  <div class="row"><span class="price">${rp(m.p)}</span><button class="add" data-a="${m.id}">Tambah</button></div></article>`).join(""):`<p class="empty">Menu “${query}” tidak ditemukan. Coba kata kunci lain.</p>`;
 }
@@ -35,7 +36,7 @@ const sub=()=>items().reduce((s,x)=>s+x.p*x.q,0);
 const ongkir=()=>sub()===0||sub()>=GRATIS?0:ONGKIR;
 function renderCart(){
  const it=items(),s=sub(),o=ongkir(),n=it.reduce((a,x)=>a+x.q,0);
- $("lines").innerHTML=it.length?it.map(x=>`<div class="line"><b>${x.i} ${x.n}</b><span>${rp(x.p*x.q)}</span>
+ $("lines").innerHTML=it.length?it.map(x=>`<div class="line"><b>${isImg(x.i)?`<img class="thumb" src="${x.i}" alt="">`:x.i+" "}${x.n}</b><span>${rp(x.p*x.q)}</span>
  <div class="qty"><button data-m="${x.id}" aria-label="Kurangi ${x.n}">−</button><span>${x.q}</span><button data-p="${x.id}" aria-label="Tambah ${x.n}">+</button><button class="rm" data-r="${x.id}">Hapus</button></div></div>`).join(""):`<p class="empty">Keranjang masih kosong. Pilih menu untuk mulai memesan.</p>`;
  $("sum").innerHTML=it.length?`<div><span>Subtotal</span><span>${rp(s)}</span></div><div><span>Ongkir</span><span>${o?rp(o):"Gratis"}</span></div><div class="total"><span>Total</span><span>${rp(s+o)}</span></div>`:"";
  $("checkout").disabled=!it.length;

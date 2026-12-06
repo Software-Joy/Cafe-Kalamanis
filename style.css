@@ -121,17 +121,17 @@ header {
 }
  
 .hero {
-  padding: 24px 0;
+  padding-block: 24px;   
   display: flex;
   justify-content: space-between;
   gap: 16px;
   align-items: center;
   flex-wrap: wrap;
 }
- 
+
 .hero h1 {
   font-size: clamp(30px, 6vw, 52px);
-  letter-spacing: -.02em;
+  letter-spacing: .01em;
 }
  
 .hero p {
@@ -555,8 +555,23 @@ dialog::backdrop {
 }
  
 @media (max-width: 600px) {
+  .hero {
+    padding-block: 20px;
+  }
+
+  .hero h1 {
+    font-size: clamp(28px, 9vw, 40px);
+  }
+
+  .hero-right {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+  }
+
   .hero-logo {
-    height: 72px;
+    height: 56px;
   }
 }
  

@@ -68,7 +68,7 @@ function openForm(){
  <label>Metode pembayaran<select name="bayar"><option>Bayar di tempat (COD)</option><option>QRIS</option><option>Transfer bank</option></select></label>
  <label>Catatan untuk penjual (opsional)<input name="cat" placeholder="Mis. tidak pedas"></label>
  <div class="sum"><div class="total"><span>Total bayar</span><span>${rp(sub()+ongkir())}</span></div></div>
- <button class="cta" type="submit">Pesan sekarang</button></form>`;
+ <button class="cta" type="submit"disabled>Pesan sekarang</button></form>`;
  $("dlg").showModal();
  $("f").addEventListener("submit",submit);
 }

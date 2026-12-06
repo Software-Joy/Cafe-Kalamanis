@@ -1,2 +1,2 @@
 # Cafe-Kalamanis
-projek UTS
+projek buat UTS

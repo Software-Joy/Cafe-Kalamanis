@@ -2,12 +2,12 @@
 projek buat UTS.
 Website pemesanan makanan dan minuman online untuk Cafe Kalamanis.
 
-## Fitur
+## Fitur-fitur KALAMANIS
 - Daftar menu dengan kategori dan pencarian
 - Keranjang belanja
 - Form pemesanan
 
-## Teknologi
+## Bahasa yang dipakai
 HTML, CSS, JavaScript
 
 ## Link

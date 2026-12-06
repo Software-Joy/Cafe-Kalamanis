@@ -1,5 +1,5 @@
 const MENU=[
-{id:1,n:"Kopi Susu Gula Aren",c:"Kopi",p:22000,i:"kopisusu.jpeg",d:"Espresso, susu segar, gula aren asli.",t:"Terlaris"},
+{id:1,n:"Kopi Susu Gula Aren",c:"Kopi",p:22000,i:"image/kopisusu.jpeg",d:"Espresso, susu segar, gula aren asli.",t:"Terlaris"},
 {id:2,n:"Kopi Tubruk",c:"Kopi",p:12000,i:"☕",d:"Kopi robusta tubruk, disajikan panas."},
 {id:3,n:"Es Kopi Susu",c:"Kopi",p:20000,i:"🥤",d:"Kopi arabika, susu, es batu."},
 {id:4,n:"Kopi Pandan",c:"Kopi",p:24000,i:"🍵",d:"Espresso, susu, sirup pandan wangi.",t:"Favorit"},
@@ -62,13 +62,13 @@ $("q").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();re
 function openForm(){
  $("dlgBody").innerHTML=`<button class="close" id="close">Tutup</button><h2>Data pemesanan</h2>
  <form id="f" novalidate>
- <label>Nama penerima<input name="nama" autocomplete="name" required><span class="err" data-e="nama"></span></label>
+ <label>Nama penerima<input name="nama" autocomplete="name" placeholder="Masukkan nama" required><span class="err" data-e="nama"></span></label>
  <label>Nomor WhatsApp<input name="hp" inputmode="tel" autocomplete="tel" placeholder="08123456789" required><span class="err" data-e="hp"></span></label>
  <label>Alamat lengkap<textarea name="alamat" rows="3" required></textarea><span class="err" data-e="alamat"></span></label>
- <label>Metode pembayaran<select name="bayar"><option>Bayar di tempat (COD)</option><option>QRIS</option><option>Transfer bank</option></select></label>
- <label>Catatan untuk penjual (opsional)<input name="cat" placeholder="Mis. tidak pedas"></label>
+ <label>Metode pembayaran<select name="bayar"><option>Bayar di tempat (COD) / depan muka</option><option>QRIS</option><option>Transfer bank</option></select></label>
+ <label>Catatan untuk penjual (opsional)<input name="cat" placeholder="Misal. pedas / tidak pedas"></label>
  <div class="sum"><div class="total"><span>Total bayar</span><span>${rp(sub()+ongkir())}</span></div></div>
- <button class="cta" type="submit"disabled>Pesan sekarang</button></form>`;
+ <button class="cta" type="submit" disabled>Pesan sekarang</button></form>`;
  $("dlg").showModal();
  $("f").addEventListener("submit",submit);
 }

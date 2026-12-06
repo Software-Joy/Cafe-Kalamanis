@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><link rel="icon" href="logo_web.jpeg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CAFE KALAMANIS – Pesan Online</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap" rel="stylesheet">
+</head>
+<body>
+<header><div class="wrap hero">
+  <div>
+    <h1>CAFE KALAMANIS</h1>
+    <p>Cita rasa hangat, pelayanan tulus, dan kenyamanan yang hadir hingga ke rumah Lo</p>
+  </div>
+  <div class="hero-right">
+    <img src="logo_web.jpeg" alt="Kalamanis" class="hero-logo">
+    <span class="badge">Buka 10.00–21.00</span>
+  </div>
+</div></header>
+
+<main class="wrap">
+<div class="tools">
+<input class="search" id="q" type="search" placeholder="Cari menu, kopi, nasi goreng, dll" aria-label="Cari menu">
+<div class="tabs" id="tabs" role="group" aria-label="Kategori menu"></div>
+</div>
+<div class="layout">
+<section><div class="menu" id="menu" aria-live="polite"></div></section>
+<aside id="cart" aria-label="Keranjang">
+<h2>Keranjang</h2>
+<div id="lines"></div>
+<div class="sum" id="sum"></div>
+<button class="cta" id="checkout" disabled>Lanjut ke pemesanan</button>
+</aside>
+</div>
+</main>
+<button class="fab" id="fab" hidden><span id="fabN"></span><span id="fabT"></span></button>
+
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
